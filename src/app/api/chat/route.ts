@@ -1,4 +1,4 @@
-import { openai } from '@ai-sdk/openai';
+import { createOpenAI } from '@ai-sdk/openai';
 import { streamText } from 'ai';
 import { SYSTEM_PROMPT } from './prompt';
 import { getContact } from './tools/getContact';
@@ -11,6 +11,35 @@ import { getSports } from './tools/getSport';
 import { isOpenToWork } from '@/data/portfolio';
 
 export const maxDuration = 30;
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+// AI SDK 4 sends temperature=0 unless it recognizes the model as reasoning-capable.
+const openai = createOpenAI({
+  fetch: async (input, init) => {
+    if (typeof init?.body !== 'string') {
+      return fetch(input, init);
+    }
+
+    const requestBody: unknown = JSON.parse(init.body);
+    if (
+      !isRecord(requestBody) ||
+      requestBody.model !== 'gpt-6.2-sol' ||
+      !('temperature' in requestBody)
+    ) {
+      return fetch(input, init);
+    }
+
+    const supportedBody = { ...requestBody };
+    delete supportedBody.temperature;
+    return fetch(input, {
+      ...init,
+      body: JSON.stringify(supportedBody),
+    });
+  },
+});
 
 function errorHandler(error: unknown) {
   if (error == null) {
@@ -43,7 +72,7 @@ export async function POST(req: Request) {
     };
 
     const result = streamText({
-      model: openai('gpt-5-nano'),
+      model: openai.responses('gpt-6.2-sol'),
       messages,
       toolCallStreaming: true,
       tools,
