@@ -1,12 +1,16 @@
 import { tool } from 'ai';
 import { z } from 'zod';
-import { person, jobSearch } from '@/data/portfolio';
+import { isOpenToWork, person, jobSearch } from '@/data/portfolio';
 
 export const getJob = tool({
   description:
     "Zusammenfassung, welche Art von Jobs ich suche – plus Kontaktinfos. Nutze dieses Tool, wenn nach meinem Job oder Kontaktmöglichkeit gefragt wird.",
   parameters: z.object({}),
   execute: async () => {
+    if (!isOpenToWork) {
+      return 'Ich suche aktuell nicht aktiv nach einer neuen Stelle.';
+    }
+
     return `Das suche ich 👇
 
 - 📅 **Start**: ${jobSearch.start}

@@ -8,6 +8,7 @@ import { getProjects } from './tools/getProjects';
 import { getResume } from './tools/getResume';
 import { getSkills } from './tools/getSkills';
 import { getSports } from './tools/getSport';
+import { isOpenToWork } from '@/data/portfolio';
 
 export const maxDuration = 30;
 
@@ -38,7 +39,7 @@ export async function POST(req: Request) {
       getContact,
       getSkills,
       getSports,
-      getJob,
+      ...(isOpenToWork ? { getJob } : {}),
     };
 
     const result = streamText({

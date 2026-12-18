@@ -6,6 +6,7 @@ import AllProjects from '../projects/AllProjects';
 import Resume from '../resume';
 import Skills from '../skills';
 import Sports from '../sport';
+import { isOpenToWork } from '@/data/portfolio';
 
 interface ToolRendererProps {
   toolInvocations: any[];
@@ -72,6 +73,7 @@ export default function ToolRenderer({
             );
 
           case 'getJob':
+            if (!isOpenToWork) return null;
             return (
               <div key={toolCallId} className="w-full rounded-lg">
                 <JobCard />
