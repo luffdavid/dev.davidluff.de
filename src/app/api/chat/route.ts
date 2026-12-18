@@ -43,7 +43,7 @@ export async function POST(req: Request) {
     };
 
     const result = streamText({
-      model: openai('gpt-4o-mini'),
+      model: openai('gpt-5-nano'),
       messages,
       toolCallStreaming: true,
       tools,
