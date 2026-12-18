@@ -26,7 +26,7 @@ export function getAge(birthday: Date): number {
 
 export const person = {
   name: 'David Luff',
-  birthday: new Date(2003, 3, 9), // 9. April 2003
+  birthday: new Date(2003, 3, 9), // 9. März 2003
   location: 'München, Deutschland',
   hometown: 'Eichstätt, Bayern',
   handle: '@David.Luff',
@@ -35,7 +35,7 @@ export const person = {
   tagline:
     'Ich studiere Informatik mit Schwerpunkt Künstliche Intelligenz an der Ludwig-Maximilians-Universität München.',
   /** Langer Bio-Text für die Presentation-Komponente */
-  bio: 'Hey 👋\nIch bin David. Ich habe meinen Bachelor of Science im Studiengang Wirtschaftsinformatik im Februar 2025 mit der Note 1,4 abgeschlossen. Seit April 2026 bin ich im Masterstudium Informatik mit Schwerpunkt Künstlicher Intelligenz an der LMU in München. Nebenbei arbeite ich als Werkstudent bei MediamarktSaturn Technology im Bereich Softwareentwicklung.',
+  bio: 'Hey 👋\nIch bin David. Ich habe meinen Bachelor of Science im Studiengang Wirtschaftsinformatik im Februar 2026 mit der Note 1,4 abgeschlossen. Seit April 2026 bin ich im Masterstudium Informatik mit Schwerpunkt Künstlicher Intelligenz an der LMU in München. Aktuell arbeite ich bei der BMW Group als Werkstudent im Bereich Agentic AI für Elektrik/Elektronik.',
   /** Profilbild (groß, für Presentation-Sektion) */
   photo: '/profil-david.jpeg',
   /** Rundes Avatar-Bild (für Home-Intro & JobCard) */
@@ -66,7 +66,7 @@ export const education = [
     school: 'TH Ingolstadt',
     degree: 'B.Sc. Wirtschaftsinformatik',
     grade: '1,4',
-    year: 'Februar 2025',
+    year: 'Februar 2026',
   },
   {
     school: 'Gabrieli-Gymnasium Eichstätt',
@@ -80,12 +80,12 @@ export const education = [
 
 export const workExperience = [
   {
-    company: 'MediaMarktSaturn Technology',
-    role: 'Werkstudent Softwareentwicklung',
+    company: 'BMW Group',
+    role: 'Werkstudent Agentic AI',
     location: 'München',
-    since: 'April 2026',
+    since: 'Juli 2026',
     description:
-      'Webshop-Team; verantwortlich für mediamarkt.de / saturn.de. Full-Stack-Entwicklung, APIs, Datenbankarbeit und Prozessoptimierung mit KI.',
+      'Entwicklung und Implementierung agentischer KI-Systeme im Bereich Elektrik/Elektronik.',
   },
    {
     company: 'MediaMarktSaturn Deutschland',
@@ -98,6 +98,9 @@ export const workExperience = [
 ];
 
 // ─── Jobsuche / Bewerbung ─────────────────────────────────────────────────────
+
+/** Feature flag: Job-Angeboten und Job-Suche nur sichtbar machen, wenn aktiv. */
+export const isOpenToWork = false;
 
 export const jobSearch = {
   /** Titel der JobCard-Karte */
@@ -239,10 +242,10 @@ export const resume = {
   title: 'Lebenslauf von David',
   description: 'Informatiker',
   fileType: 'PDF',
-  lastUpdated: 'April 2026',
+  lastUpdated: 'Dezember 2026',
   fileSize: '0,5 MB',
   previewImageSrc: '/Lebenslauf-preview.png',
-  downloadUrl: '/Lebenslauf.pdf',
+  downloadUrl: '/CV_DavidLuff_Version_Dec_26.pdf',
 };
 
 // ─── Sport ────────────────────────────────────────────────────────────────────
