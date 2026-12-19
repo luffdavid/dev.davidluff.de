@@ -33,6 +33,17 @@ export default function Footer() {
               )}
             </div>
           ))}
+          <div className="flex items-center">
+            <span className="mx-2 text-muted-foreground">|</span>
+            <a
+              href="https://github.com/toukoum/portfolio"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors duration-200 hover:text-white"
+            >
+              Inspiriert von toukoum/portfolio
+            </a>
+          </div>
         </nav>
       </div>
     </footer>
